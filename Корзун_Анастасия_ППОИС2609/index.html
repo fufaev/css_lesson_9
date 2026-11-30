@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSS-модель движения Луны по орбите Земли">
+  <title>Земля и Луна — CSS-орбита</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="space" aria-labelledby="page-title">
+    <header class="intro">
+      <p class="eyebrow">Солнечная система · CSS only</p>
+      <h1 id="page-title">Земля и Луна</h1>
+      <p class="intro__text">Один спутник. Одна орбита. Бесконечное движение.</p>
+    </header>
+
+    <section class="orbit-stage" aria-label="Анимированная модель орбиты Луны">
+      <div class="orbit-system">
+        <div class="orbit-path" aria-hidden="true"></div>
+        <img class="planet" src="images/earth.png" alt="Планета Земля" width="512" height="512">
+        <img class="satellite" src="images/moon.png" alt="Луна, движущаяся по орбите Земли" width="128" height="128">
+      </div>
+    </section>
+
+    <footer class="scene-note">
+      <span class="scene-note__dot" aria-hidden="true"></span>
+      Луна проходит перед Землёй и за ней
+    </footer>
+  </main>
+</body>
+</html>

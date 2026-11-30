@@ -1,0 +1,230 @@
+:root {
+  color-scheme: dark;
+  --text: #f4f7fb;
+  --muted: #a7b4c7;
+  --accent: #85d7ff;
+  --orbit-x: min(32vw, 340px);
+  --orbit-y: min(18vh, 150px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  background: #030711;
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.space {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(3, 7, 17, 0.18), rgba(3, 7, 17, 0.58)),
+    url("../images/cosmos.jpg") center / cover no-repeat;
+}
+
+.space::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 52%, transparent 0, rgba(3, 7, 17, 0.12) 42%, rgba(3, 7, 17, 0.68) 100%);
+}
+
+.intro {
+  position: absolute;
+  z-index: 5;
+  top: clamp(28px, 5vw, 64px);
+  left: clamp(24px, 6vw, 88px);
+  max-width: 440px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.intro__text {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: clamp(13px, 1.5vw, 16px);
+  line-height: 1.6;
+}
+
+.orbit-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.orbit-system {
+  position: relative;
+  width: min(88vmin, 720px);
+  aspect-ratio: 1;
+}
+
+.orbit-path {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--orbit-x) * 2);
+  height: calc(var(--orbit-y) * 2);
+  border: 1px dashed rgba(133, 215, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.planet,
+.satellite {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  height: auto;
+}
+
+.planet {
+  z-index: 1;
+  width: clamp(150px, 32vmin, 260px);
+  filter: drop-shadow(0 0 34px rgba(63, 156, 214, 0.34));
+  transform: translate(-50%, -50%);
+  animation: earth-spin 20s linear infinite;
+}
+
+.satellite {
+  z-index: 0;
+  width: clamp(48px, 9vmin, 88px);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+  transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0) scale(0.72);
+  will-change: transform;
+  /* N = 6 букв в фамилии «Корзун»: (6 × 0.5) + 2 = 5 секунд. */
+  animation: moon-orbit 5s linear infinite;
+  animation-direction: normal;
+}
+
+.scene-note {
+  position: absolute;
+  z-index: 5;
+  right: 24px;
+  bottom: clamp(24px, 5vw, 56px);
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.scene-note__dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(133, 215, 255, 0.8);
+}
+
+@keyframes moon-orbit {
+  0% {
+    z-index: 0;
+    transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0) scale(0.72);
+  }
+
+  25% {
+    z-index: 0;
+    transform: translate(-50%, -50%) translate(0, calc(-1 * var(--orbit-y))) scale(0.58);
+  }
+
+  49.99% {
+    z-index: 0;
+  }
+
+  50% {
+    z-index: 2;
+    transform: translate(-50%, -50%) translate(var(--orbit-x), 0) scale(0.78);
+  }
+
+  75% {
+    z-index: 2;
+    transform: translate(-50%, -50%) translate(0, var(--orbit-y)) scale(1.15);
+  }
+
+  100% {
+    z-index: 2;
+    transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0) scale(0.72);
+  }
+}
+
+@keyframes earth-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet,
+  .satellite {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --orbit-x: 37vw;
+    --orbit-y: min(18vh, 130px);
+  }
+
+  .intro {
+    right: 24px;
+    text-align: center;
+  }
+
+  .intro__text {
+    margin-top: 12px;
+  }
+
+  .orbit-system {
+    width: 100%;
+  }
+}
+
+
+/* Своими словами
+1. За смену планов отвечают position: absolute и z-index. Земля имеет z-index: 1, а Луна в первой половине цикла находится на уровне 0 и скрывается за планетой. На отметке 50% z-index Луны становится 2, поэтому вторую половину орбиты она проходит перед Землёй.
+2. Значение infinite заставляет CSS повторять анимационный цикл бесконечно: после ключевого кадра 100% движение снова начинается с 0% без команды со стороны JavaScript.
+*/
