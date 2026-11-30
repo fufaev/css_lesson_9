@@ -115,6 +115,7 @@ h1 {
   width: clamp(150px, 32vmin, 260px);
   filter: drop-shadow(0 0 34px rgba(63, 156, 214, 0.34));
   transform: translate(-50%, -50%);
+  animation: earth-spin 20s linear infinite;
 }
 
 .satellite {
@@ -123,6 +124,9 @@ h1 {
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
   transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0) scale(0.72);
   will-change: transform;
+  /* N = 6 букв в фамилии «Корзун»: (6 × 0.5) + 2 = 5 секунд. */
+  animation: moon-orbit 5s linear infinite;
+  animation-direction: normal;
 }
 
 .scene-note {
@@ -148,6 +152,55 @@ h1 {
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 12px rgba(133, 215, 255, 0.8);
+}
+
+@keyframes moon-orbit {
+  0% {
+    z-index: 0;
+    transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0) scale(0.72);
+  }
+
+  25% {
+    z-index: 0;
+    transform: translate(-50%, -50%) translate(0, calc(-1 * var(--orbit-y))) scale(0.58);
+  }
+
+  49.99% {
+    z-index: 0;
+  }
+
+  50% {
+    z-index: 2;
+    transform: translate(-50%, -50%) translate(var(--orbit-x), 0) scale(0.78);
+  }
+
+  75% {
+    z-index: 2;
+    transform: translate(-50%, -50%) translate(0, var(--orbit-y)) scale(1.15);
+  }
+
+  100% {
+    z-index: 2;
+    transform: translate(-50%, -50%) translate(calc(-1 * var(--orbit-x)), 0) scale(0.72);
+  }
+}
+
+@keyframes earth-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet,
+  .satellite {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
 }
 
 @media (max-width: 600px) {
